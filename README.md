@@ -9,7 +9,7 @@ A full-stack web application to handle and monitor attendance for employees or s
 ### ⚙️ Backend:
 - Node.js
 - Express.js
-- MongoDB with Mongoose
+- Mysql
 - JWT Authentication
 - dotenv for environment variables
 
