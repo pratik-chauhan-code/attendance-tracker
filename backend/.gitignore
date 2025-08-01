@@ -1,0 +1,27 @@
+# 🔒 Environment Variables
+.env
+
+# 📦 Node Modules
+node_modules/
+
+# 🏗️ Build Output (for TypeScript, Babel, etc.)
+dist/
+build/
+*.tsbuildinfo
+
+# 🚀 Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# 🧠 IDEs & Editors
+.vscode/
+.idea/
+
+# 🐞 Test Coverage
+coverage/
+
+# ⚙️ OS files
+.DS_Store
+Thumbs.db
