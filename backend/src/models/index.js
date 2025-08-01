@@ -1,6 +1,5 @@
 const Sequelize = require('sequelize');
-const sequelize = require('../config/db'); 
-
+const sequelize = require('../config/db');
 
 const db = {};
 
@@ -12,9 +11,7 @@ db.User = require('./user.model')(sequelize, Sequelize);
 db.Attendance = require('./attendance.model')(sequelize, Sequelize.DataTypes);
 db.Leave = require('./leave.model')(sequelize, Sequelize);
 db.Task = require('./task.model')(sequelize, Sequelize);
-const EmployeeData = require('./employeedata.model')(sequelize, Sequelize);
-db.EmployeeData = EmployeeData;
-
+db.EmployeeData = require('./employeedata.model')(sequelize, Sequelize);
 
 // ✅ New models
 db.Weekday = require('./weekday.model')(sequelize, Sequelize);
@@ -38,6 +35,16 @@ db.User.hasMany(db.Task, {
 db.Task.belongsTo(db.User, {
   foreignKey: 'employeeId',
   as: 'employee',
+});
+
+// ✅ User ↔ EmployeeData (One-to-One)
+db.User.hasOne(db.EmployeeData, {
+  foreignKey: 'userId',
+  as: 'employeeData',
+});
+db.EmployeeData.belongsTo(db.User, {
+  foreignKey: 'userId',
+  as: 'user',
 });
 
 // ====== Sync Models (Dev Only) ======

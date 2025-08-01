@@ -240,3 +240,31 @@ exports.monthlySummary = async (req, res) => {
     res.status(500).json({ message: 'Server error', error: err.message });
   }
 };
+
+
+exports.getTodayCount = async (req, res) => {
+  try {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0); // start of today
+
+    const tomorrow = new Date(today);
+    tomorrow.setDate(today.getDate() + 1); // start of tomorrow
+
+    const count = await Attendance.count({
+      where: {
+        createdAt: {
+          [Op.gte]: today,
+          [Op.lt]: tomorrow,
+        }
+      },
+      // 👇 this is the key part
+      distinct: true,
+      col: 'userId'
+    });
+
+    res.json({ count });
+  } catch (err) {
+    console.error('🔴 Error in getTodayCount:', err);
+    res.status(500).json({ error: 'Internal server error' });
+  }
+};

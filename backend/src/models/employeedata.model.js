@@ -1,9 +1,10 @@
 module.exports = (sequelize, DataTypes) => {
   const EmployeeData = sequelize.define('EmployeeData', {
-    userId: {
+    id: {
       type: DataTypes.INTEGER,
       allowNull: false,
-      unique: true, // Each user should have only one data record
+      autoIncrement: true,
+      primaryKey: true,
     },
     fullName: {
       type: DataTypes.STRING,
@@ -28,12 +29,18 @@ module.exports = (sequelize, DataTypes) => {
       type: DataTypes.STRING,
       allowNull: false,
     },
-
-    // 👇 Profile Image Field
     profileImage: {
       type: DataTypes.STRING,
-      allowNull: true, // Optional, user can upload it later
-      // You can also validate format if needed
+      allowNull: true,
+    },
+    userId: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      references: {
+        model: 'Users',
+        key: 'id',
+      },
+      onDelete: 'CASCADE',
     },
   });
 

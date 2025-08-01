@@ -26,6 +26,11 @@ export const getEmployeeData = async (userId: number) => {
   return res.data;
 };
 
+export const getData = async (userId: number) => {
+  const res = await apiClient.get(`/employee/${userId}`);
+  return res.data;
+};
+
 export const updateEmployeeData = async (userId: number, formData: FormData) => {
   const res = await apiClient.put(`/update/${userId}`, formData, {
     headers: { 'Content-Type': 'multipart/form-data' },
@@ -36,5 +41,11 @@ export const updateEmployeeData = async (userId: number, formData: FormData) => 
 // 👇 NEW: Get all employees for admin view
 export const getAllEmployees = async () => {
   const res = await apiClient.get('/all-data');
+  return res.data;
+};
+
+// 🧨 NEW: Delete employee by ID
+export const deleteEmployeeData = async (userId: number) => {
+  const res = await apiClient.delete(`/delete/${userId}`);
   return res.data;
 };

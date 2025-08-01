@@ -19,9 +19,21 @@ const AdminPage = () => {
   
 
   const fetchSummary = async () => {
-    const res = await axios.get('http://localhost:5000/api/attendance/today-count');
-    setTotalToday(res.data.count);
+    try {
+      const token = localStorage.getItem('token'); // or wherever you store it
+  
+      const res = await axios.get('http://localhost:5000/api/attendance/today-count', {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+  
+      setTotalToday(res.data.count);
+    } catch (err) {
+      console.error('Failed to fetch today\'s attendance count:', err);
+    }
   };
+  
 
   useEffect(() => {
     if (activeTab === 'dashboard') fetchSummary();
@@ -100,7 +112,7 @@ const AdminPage = () => {
         {activeTab === 'dashboard' && (
           <>
             <DashboardPage
-              totalToday={0}
+              totalToday={totalToday}
               nextHoliday={null}
               approvedLeavesCount={0}
             />
@@ -148,7 +160,6 @@ const AdminPage = () => {
             </div>
           </>
         )}
-
 
       </div>
     </div>
